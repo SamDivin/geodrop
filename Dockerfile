@@ -4,3 +4,6 @@ COPY package*.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
 ENV NODE_ENV=production PORT=4021
+USER node
+EXPOSE 4021
+CMD ["npm","start"]
