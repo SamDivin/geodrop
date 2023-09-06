@@ -15,3 +15,20 @@ Next.js 16 App Router static frontend + real NestJS 11 controllers + PostgreSQL.
 - Portable PGlite preview intentionally returns 503 POSTGIS_REQUIRED for spatial queries. The browser console is online-only, with in-memory retry state, not a SQLite offline app.
 
 ## Run locally
+
+Node 20.19+ (Node 22 recommended). From this repository:
+
+```sh
+npm ci
+npm run build
+npm start
+# Open http://localhost:4021/apps/geodrop/
+```
+
+Without DATABASE_URL the app runs an in-memory PGlite PostgreSQL demo. Set DATABASE_PATH to a writable local directory for a persistent portable demo. In the aggregate Workbench only two heavy databases stay resident; LRU eviction resets in-memory demo data and disconnects its sockets. This is not a production persistence strategy.
+
+```sh
+export DATABASE_URL='postgresql://app:password@localhost:5432/geodrop'
+npm start
+```
+
