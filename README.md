@@ -49,3 +49,20 @@ ADMIN_DATABASE_URL=postgresql://admin:password@localhost:5432/postgres npm run t
 npm audit --audit-level=moderate
 ```
 
+The PostgreSQL runner creates a random isolated database and drops it in finally; never point an integration suite directly at production. GeoDrop's runner requires extension-creation privilege, or pre-provision PostGIS with an administrator and use an adjusted migration role. Tests were executed on PostgreSQL 17.12, not merely mocked.
+
+## Deployment
+
+`DB_PASSWORD` and `DEMO_PASSWORD` are required for Compose:
+
+```sh
+DB_PASSWORD='replace-me' DEMO_PASSWORD='replace-this-too' docker compose up --build
+```
+
+The image uses the checked-in verified static frontend; use `npm run build` before packaging frontend changes. Compose is provided but was not executed here. Terminate TLS at a trusted proxy, restrict proxy headers, add production identity, least-privilege roles and reviewed migrations, quotas, backup/restore drills, retention/deletion policy, metrics and load/security testing before real data. Runtime schema initialization is idempotent demo bootstrapping, not a reviewed migration system. Database owner privileges can drop protective triggers; append-only guarantees apply to ordinary application mutations, not hostile superusers.
+
+See [architecture](docs/ARCHITECTURE.md), [test evidence](docs/TEST_EVIDENCE.md), [history provenance](docs/HISTORY_PROVENANCE.md), and [native guide](mobile/README.md).
+
+## Current publication state
+
+Implemented and verified locally. Q3 remote publication is pending fresh authentication; no remote, Public PR or closed Issue is claimed until its API result is recorded. Planned personal visibility: **Public**, owner `SamDivin`, no organization.
