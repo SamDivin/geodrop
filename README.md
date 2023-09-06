@@ -32,3 +32,20 @@ export DATABASE_URL='postgresql://app:password@localhost:5432/geodrop'
 npm start
 ```
 
+The service listens on `0.0.0.0`, port `4021` or PORT. Browser API URLs are same-origin relative paths; never replace them with localhost in a deployed browser. All visual assets are local CSS or SVG. Bootstrap script hashes are computed from the static export for strict CSP; rebuilding the export requires a service restart.
+
+## Demo accounts
+
+Password: `demo-progress2023` (or DEMO_PASSWORD before the initial seed). Accounts appear in the sign-in selector. They are seeded demonstration identities, not an invitation/registration system. Changing DEMO_PASSWORD does not rotate existing hashes; rotate persisted identities deliberately. Production mode refuses startup unless DEMO_AUTH_ENABLED=true; that flag explicitly opts into demo identity, not production readiness.
+
+Browser sessions are opaque, one-hour, HttpOnly, SameSite=Strict cookies. Native login with `channel: mobile` returns a bearer token. Passwords use scrypt. Mutations without bearer authentication require `X-Requested-With: progression`; cross-origin requests are rejected. Socket identity is rechecked periodically. No external OAuth/SSO provider is wired.
+
+## Reproduce verification
+
+```sh
+npm run typecheck
+npm test                         # 6 integration cases, portable PostgreSQL
+ADMIN_DATABASE_URL=postgresql://admin:password@localhost:5432/postgres npm run test:postgres
+npm audit --audit-level=moderate
+```
+
