@@ -9,3 +9,9 @@ export function useStudio(slug:string){const [user,setUser]=useState<User|null>(
  }
  useEffect(()=>{api('me').then(r=>setUser(r.user)).catch(()=>{}).finally(()=>setReady(true));},[]);
  async function action(fn:()=>Promise<void>){setBusy(true);try{await fn();}catch(e){setMessage(e instanceof Error?e.message:'Request failed');}finally{setBusy(false);}}
+ async function login(userId:string,password:string){await action(async()=>{const data=await api('session',{userId,password});setUser(data.user);setMessage('');});}
+ async function logout(){await action(async()=>{await api('session',undefined,'DELETE');setUser(null);});}
+ return {user,ready,message,setMessage,busy,api,action,login,logout};
+}
+export function Login({title,subtitle,people,onLogin,busy}:{title:string;subtitle:string;people:{id:string;name:string;role:string}[];onLogin:(id:string,password:string)=>void;busy:boolean}){
+ const [id,setId]=useState(people[0].id),[password,setPassword]=useState('demo-progress2023');
