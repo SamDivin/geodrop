@@ -16,3 +16,10 @@ Browser Next.js export → same-origin NestJS controllers → strict Zod validat
 
 ## Operational limits
 
+- Single-node demonstration. Socket.IO in-memory rooms need a shared adapter and sticky/compatible transport routing before multi-instance deployment. No distributed outbox currently guarantees event delivery after a DB commit/process crash; periodic snapshot reload and reconnect recover the UI.
+- Demo sessions are one hour, no refresh-token service. Expired native sessions keep outbox rows pending; reauthenticate the same origin/account to resume. Native credentials live in platform secure storage, but SQLite inspection data is not encrypted in this build. Device compromise, platform backups and data-at-rest policy require separate review.
+- Upload sizes are bounded per inspection but aggregate account storage/rate quotas, abandoned-upload garbage collection, virus scanning and retention controls remain deployment work.
+- The illustrative field grid is not a downloaded map, navigation product or precise basemap. Marker coordinates derive from records but the view clamps off-region positions.
+- Synthetic JPEG fixtures and seeded restaurant/member identities are test/demo data. Decorative spark motifs are not historical telemetry.
+- No certificate signature PKI, statutory membership policy certification, payment collection, external message delivery or production identity is claimed.
+- Android/iOS camera, GPS permissions, secure storage and background execution are wired where described, but no physical device, airplane-mode toggle, keystore roundtrip, signed APK or iOS archive was exercised. Restart/offline invariants are verified using real Dart and a file-backed SQLite database plus actual Nest/PostGIS HTTP integration.
