@@ -40,3 +40,18 @@ Android initializes WorkManager with a unique 15-minute periodic job plus networ
 **iOS foreground/resume sync only** is implemented here. Camera and when-in-use location descriptions are present; iOS background entitlements and BGTaskScheduler integration are not implemented. Do not claim iOS background parity.
 
 ## Actual executed tests
+
+```sh
+flutter analyze
+flutter test --reporter expanded
+# 10 unit/native SQLite/compression/origin/widget cases; real-HTTP case skipped without an origin
+GEODROP_TEST_ORIGIN=http://127.0.0.1:4021 flutter test test/server_integration_test.dart --reporter expanded
+```
+
+Use a disposable **PostGIS-backed** Nest service for the real-HTTP case: it writes a test inspection. The integration test deliberately loses a response after the server accepts a chunk and after it commits completion, closes/reopens the SQLite file twice, then verifies one inspection, an image SHA-256 roundtrip and an actual PostGIS radius result.
+
+The SQLite suite uses sqflite_common_ffi + the system SQLite engine, not an in-memory map. Offline exceptions, persisted exponential backoff, lease expiry, concurrent workers, origin/account isolation, partial chunk ACK loss and duplicate completion retry are covered. These are deterministic fault-injection tests, not proof of a physical radio/airplane-mode toggle or platform secure-keystore roundtrip.
+
+## Local schema and retention
+
+`captures` stores immutable manifest JSON and image BLOB together with account/origin, lease token/expiry, server identifiers, chunk checkpoint, attempts, next-at and error state. SYNCED rows stay as local receipts; there is deliberately no automatic deletion before a successful server receipt. A reviewed encrypted-at-rest / retention / logout-wipe policy is future production work.
