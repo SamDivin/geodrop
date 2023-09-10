@@ -26,3 +26,17 @@ Start the standalone Nest service with a persistent PostgreSQL/PostGIS database.
 
 Demo inspector IDs: `amara`, `eric`; default password `demo-progress2023` unless changed before seeding. Authenticate online once. Credentials are stored with flutter_secure_storage. Tokens expire after one hour; the app does not implement a refresh-token service. Reauthenticate the same server/account to resume, and do not change server/account just to clear an authentication error.
 
+1. Enter a title, take a photograph and obtain a fresh GPS fix.
+2. **Save safely offline** commits the entire capture transaction to SQLite before scheduling a worker.
+3. Pending captures stay visible with attempts/errors. **Sync now** or explicit retry sends only server-missing chunks.
+4. Completion is acknowledged locally only after full server verification and an atomic inspection commit. Lost ACKs can replay safely.
+
+Android backup is disabled in the manifest. The SQLite database itself is not encrypted; secure token storage does not encrypt inspection images. Review device security and retention before sensitive use.
+
+## Background execution boundaries
+
+Android initializes WorkManager with a unique 15-minute periodic job plus network-constrained one-off work after saves/sign-in. OS battery policy, force-stop and vendor restrictions can delay or suppress execution. It is best-effort and must be tested on target hardware. Foreground resume also attempts sync.
+
+**iOS foreground/resume sync only** is implemented here. Camera and when-in-use location descriptions are present; iOS background entitlements and BGTaskScheduler integration are not implemented. Do not claim iOS background parity.
+
+## Actual executed tests
