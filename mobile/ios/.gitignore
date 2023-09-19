@@ -6,3 +6,12 @@
 *.perspectivev3
 **/*sync/
 .sconsign.dblite
+.tags*
+**/.vagrant/
+**/DerivedData/
+Icon?
+**/Pods/
+**/.symlinks/
+profile
+xcuserdata
+**/.generated/
