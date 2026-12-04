@@ -1,5 +1,7 @@
 # GeoDrop
 
+> **Current repository status:** Public personal repository [SamDivin/geodrop](https://github.com/SamDivin/geodrop). [Publication and timeline provenance](docs/PUBLICATION.md). Earlier pending-publication notes below are retained local-handover snapshots, superseded by this record.
+
 **Month 21 · Sep 2023 curriculum · verified retrospective implementation**
 
 Next.js 16 App Router static frontend + real NestJS 11 controllers + PostgreSQL. Flutter 3.50.1 / Dart 3.14.0 + native SQLite outbox + PostGIS.
